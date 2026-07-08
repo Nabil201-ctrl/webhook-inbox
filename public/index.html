@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Webhook Inbox</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>Webhook Inbox</h1>
+      <code id="hook-url">http://localhost:4500/hook</code>
+    </div>
+    <div class="stats" id="stats"></div>
+    <button id="clear-btn" class="danger">Clear All</button>
+  </header>
+
+  <main>
+    <aside id="event-list">
+      <p class="empty">Waiting for webhooks...</p>
+    </aside>
+
+    <section id="detail" class="hidden">
+      <div class="detail-header">
+        <h2 id="detail-title"></h2>
+        <span id="detail-time" class="meta"></span>
+      </div>
+
+      <div class="replay-bar">
+        <input type="url" id="replay-url" placeholder="Replay to http://localhost:3000/webhook">
+        <button id="replay-btn">Replay</button>
+        <span id="replay-result"></span>
+      </div>
+
+      <div class="tabs">
+        <button class="tab active" data-tab="body">Body</button>
+        <button class="tab" data-tab="headers">Headers</button>
+        <button class="tab" data-tab="query">Query</button>
+      </div>
+
+      <pre id="detail-content"></pre>
+    </section>
+
+    <section id="placeholder">
+      <p>Select a webhook to inspect</p>
+      <div class="help">
+        <p>Send requests to:</p>
+        <code>POST http://localhost:4500/hook</code>
+        <code>POST http://localhost:4500/hook/stripe</code>
+        <code>POST http://localhost:4500/hook/github</code>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
